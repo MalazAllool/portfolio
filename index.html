@@ -14,6 +14,7 @@ body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 a{color:var(--accent)}
 nav{border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;padding-block:14px}
+nav .wrap div{display:flex;flex-wrap:wrap}
 nav a{text-decoration:none;margin-right:16px;font-size:15px}
 header{padding:64px 0 48px}
 h1{font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:-.02em}
@@ -37,45 +38,70 @@ ul{padding-left:20px;margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 22px}
 .tags li{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px}
 .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:10px}
+.intro{max-width:640px;margin-bottom:20px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;list-style:none;padding:0}
+.steps li{background:var(--soft);border-radius:14px;padding:22px 16px;text-align:center}
+.steps span{display:block;font-size:44px}
+.steps b{display:block;margin:6px 0}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pay{font:inherit;text-align:left;padding:16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.pay b{float:right}
+.pay.found{border-color:#b3261e;background:#fdecea}
+.result{min-height:1.7em;margin-top:16px;font-weight:600}
+button.btn{font:inherit;font-weight:600;background:#fff;color:var(--accent);cursor:pointer;margin-top:8px}
+.js .wrap>h2,.js .card,.js .steps li{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.js .seen{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js *{opacity:1!important;transform:none!important;transition:none!important}}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#how">How it works</a><a href="#game">Game</a><a href="#video">Video</a><a href="#recruiters">Recruiters</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main>
 <header><div class="wrap">
 <h1>Malaz Allool</h1>
 <p class="role">Product Owner · Business Analyst · AI-Driven Audit, Compliance &amp; Financial Systems · Dubai, UAE</p>
-<p class="lead">I own and architect an ERP-integrated audit platform powered by AI agents. With 4+ years in audit, compliance and financial systems, and a legal foundation, I specialize in financial controls, governance and risk.</p>
-<a class="btn primary" href="mailto:Malaz.allool677@gmail.com">Email me</a>
+<p class="lead">I build <strong>smart helpers</strong> that check a company's money day and night, and raise a flag when something looks wrong.</p>
+<a class="btn primary" href="#game">Play the game</a>
+<a class="btn" href="mailto:Malaz.allool677@gmail.com">Email me</a>
 <a class="btn" href="https://www.linkedin.com/in/malaz-allool">LinkedIn</a>
 <a class="btn" href="#video">Watch video</a>
 <div class="stats">
-<div class="stat"><b>75%</b>less manual processing time</div>
-<div class="stat"><b>~60%</b>gain in operational efficiency</div>
-<div class="stat"><b>30,000+</b>workforce at the company where I work</div>
+<div class="stat"><b data-n="75" data-s="%">75%</b>less manual processing time</div>
+<div class="stat"><b data-n="60" data-p="~" data-s="%">~60%</b>gain in operational efficiency</div>
+<div class="stat"><b data-n="30000" data-s="+">30,000+</b>workforce at the company where I work</div>
 </div>
 </div></header>
 
-<section id="video"><div class="wrap"><h2>Video</h2>
+<section id="how"><div class="wrap"><h2>How the helper works</h2>
+<ol class="steps">
+<li><span aria-hidden="true">💰</span><b>Money moves</b>A company pays salaries and bills.</li>
+<li><span aria-hidden="true">🤖</span><b>The helper checks</b>It looks through the records again and again.</li>
+<li><span aria-hidden="true">🚩</span><b>It raises a flag</b>Something looks odd, like the same bill paid twice.</li>
+<li><span aria-hidden="true">🧑‍💼</span><b>People fix it</b>They look into it and put it right.</li>
+</ol></div></section>
+
+<section id="game"><div class="wrap"><h2>Can you catch the mistake?</h2>
+<p class="intro">One bill was paid twice. Tap one of the two matching payments. These are made-up examples.</p>
+<div class="pays"><button type="button" class="pay" data-key="Fruit shop-40"><span aria-hidden="true">🍎</span> Fruit shop <b>40 coins</b></button><button type="button" class="pay" data-key="School bus-120"><span aria-hidden="true">🚌</span> School bus <b>120 coins</b></button><button type="button" class="pay" data-key="Electricity-75"><span aria-hidden="true">💡</span> Electricity <b>75 coins</b></button><button type="button" class="pay" data-key="Art supplies-30"><span aria-hidden="true">🖍️</span> Art supplies <b>30 coins</b></button><button type="button" class="pay" data-key="School bus-120"><span aria-hidden="true">🚌</span> School bus <b>120 coins</b></button><button type="button" class="pay" data-key="Water-55"><span aria-hidden="true">💧</span> Water <b>55 coins</b></button></div>
+<p class="result" id="result" role="status"></p>
+<button type="button" class="btn" id="robot">Let the robot find it</button>
+<button type="button" class="btn" id="again">Play again</button>
+</div></section>
+
+<section id="video"><div class="wrap"><h2>Meet the auditor that never sleeps</h2>
+<p class="intro">An auditor is someone who checks that money went where it should. Press play to see the one I work on, which is a computer helper.</p>
 <iframe class="video" src="https://www.youtube-nocookie.com/embed/K1M4XMzUKds" title="Video by Malaz Allool" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 <p class="meta"><a href="https://youtu.be/K1M4XMzUKds">Watch on YouTube</a></p>
 </div></section>
 
-<section id="work"><div class="wrap"><h2>Selected work</h2><div class="grid">
-<article class="card"><h3>AI-driven audit and compliance platform</h3>
-<p><strong>Problem:</strong> payroll and financial data needed continuous checking for anomalies, control breaches and policy violations.</p>
-<p><strong>My role:</strong> Product Owner. I own the vision, roadmap and backlog, and design the AI agents that run audit checks on ERP financial data.</p>
-<p><strong>Outcome:</strong> issues surface in near real time with minimal manual review, and findings go to the CEO and CFO with remediation roadmaps.</p></article>
-<article class="card"><h3>Finance process redesign and automation</h3>
-<p><strong>Problem:</strong> finance and accounting operations relied on heavy manual processing.</p>
-<p><strong>My role:</strong> ran workshops across Finance, Accounting and Operations, wrote BRDs, FRDs and BPMN 2.0 models, and supported UAT.</p>
-<p><strong>Outcome:</strong> manual processing time cut by 75%.</p></article>
-<article class="card"><h3>Operations optimization and reporting</h3>
-<p><strong>Problem:</strong> a delivery company needed clearer operational KPIs and leaner processes.</p>
-<p><strong>My role:</strong> ran as-is / to-be analysis and designed BI dashboards and reports.</p>
-<p><strong>Outcome:</strong> operational efficiency up by about 60%.</p></article>
+<section id="work"><div class="wrap"><h2>What changed</h2><div class="grid">
+<article class="card"><h3>🔍 Checking the money</h3><p><strong>The job:</strong> spot mistakes and broken rules in pay and money records.</p><p><strong>What I did:</strong> I planned the helper and designed the AI agents (little computer workers) that do the checking.</p><p><strong>Now:</strong> problems show up soon after they happen, with little checking by hand.</p></article>
+<article class="card"><h3>⏱️ Saving time</h3><p><strong>Before:</strong> a lot of money work was done by hand.</p><p><strong>What I did:</strong> I asked the teams how they worked, drew the steps and planned a better way.</p><p><strong>After:</strong> the work by hand took 75% less time.</p></article>
+<article class="card"><h3>🚚 Helping deliveries</h3><p><strong>Before:</strong> a delivery company needed to see how well things were going.</p><p><strong>What I did:</strong> I studied the steps and made easy-to-read charts.</p><p><strong>After:</strong> the work ran about 60% more efficiently.</p></article>
 </div></div></section>
+
+<section id="recruiters"><div class="wrap"><h2>For recruiters</h2><p class="intro">I own and architect an ERP-integrated audit platform powered by AI agents. With 4+ years in audit, compliance and financial systems, and a legal foundation, I specialize in financial controls, governance and risk.</p></div></section>
 
 <section id="experience"><div class="wrap"><h2>Experience</h2>
 <div class="job"><h3>Product Owner, Audit &amp; Compliance Systems</h3><p class="meta">maids.cc · Dubai · Sep 2025 – Present</p>
@@ -106,5 +132,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 </div></section>
 </main>
 <footer><div class="wrap">© Malaz Allool</div></footer>
+<script>
+(function(){
+var pays=[].slice.call(document.querySelectorAll('.pay')),out=document.getElementById('result');
+var twins=pays.filter(function(a){return pays.some(function(b){return a!==b&&a.dataset.key===b.dataset.key})});
+function show(msg){twins.forEach(function(b){b.classList.add('found')});out.textContent=msg}
+pays.forEach(function(b){b.addEventListener('click',function(){
+if(twins.indexOf(b)>-1)show('🎉 You caught it! The school bus was paid twice.');
+else out.textContent='🤔 That one was paid only once. Try again!'})});
+document.getElementById('robot').addEventListener('click',function(){show('🤖 Found it! The school bus was paid twice.')});
+document.getElementById('again').addEventListener('click',function(){pays.forEach(function(b){b.classList.remove('found')});out.textContent=''});
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(calm||!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})});
+document.querySelectorAll('.wrap>h2,.card,.steps li').forEach(function(el){io.observe(el)});
+document.querySelectorAll('[data-n]').forEach(function(el){var t0=null,n=+el.dataset.n;
+function f(t){t0=t0||t;var k=Math.min((t-t0)/1200,1);el.textContent=(el.dataset.p||'')+Math.round(n*k).toLocaleString('en-US')+el.dataset.s;if(k<1)requestAnimationFrame(f)}
+requestAnimationFrame(f)});
+})();
+</script>
 </body>
 </html>

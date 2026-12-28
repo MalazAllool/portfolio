@@ -44,12 +44,6 @@ ul{padding-left:20px;margin-top:8px}
 .steps span{display:block;font-size:44px}
 .steps b{display:block;margin:6px 0}
 .round{margin:28px 0 8px}
-.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.pay{font:inherit;text-align:left;padding:16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
-.pay b{float:right}
-.pay.found{border-color:#b3261e;background:#fdecea}
-.result{min-height:1.7em;margin-top:16px;font-weight:600}
-button.btn{font:inherit;font-weight:600;background:#fff;color:var(--accent);cursor:pointer;margin-top:8px}
 .js .wrap>h2,.js .card,.js .steps li{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
 .js .seen{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js *{opacity:1!important;transform:none!important;transition:none!important}}
@@ -57,13 +51,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#how">How it works</a><a href="#game">Game</a><a href="#video">Video</a><a href="#recruiters">Recruiters</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#how">How it works</a><a href="#video">Video</a><a href="#recruiters">Recruiters</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main>
 <header><div class="wrap">
 <h1>Malaz Allool</h1>
 <p class="role">Product Owner · Business Analyst · AI-Driven Audit, Compliance &amp; Financial Systems · Dubai, UAE</p>
 <p class="lead">I build <strong>AI agents</strong> (smart computer programs) that check a company's money day and night, and raise a flag when something looks wrong.</p>
-<a class="btn primary" href="#game">Play the game</a>
 <a class="btn" href="mailto:Malaz.allool677@gmail.com">Email me</a>
 <a class="btn" href="https://www.linkedin.com/in/malaz-allool">LinkedIn</a>
 <a class="btn" href="#video">Watch video</a>
@@ -89,21 +82,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <li><span aria-hidden="true">🚩</span><b>They raise a flag</b>Something is missing, like a bill nobody paid.</li>
 <li><span aria-hidden="true">📞</span><b>People follow up</b>They ask for the money and put the record right.</li>
 </ol>
-</div></section>
-
-<section id="game"><div class="wrap"><h2>Can you catch the mistake?</h2>
-<h3 class="round">Round 1: money paid twice</h3>
-<p class="intro">One bill was paid twice. Tap one of the two matching payments. These are made-up examples.</p>
-<div class="pays"><button type="button" class="pay" data-key="Fruit shop-40"><span aria-hidden="true">🍎</span> Fruit shop <b>40 coins</b></button><button type="button" class="pay" data-key="School bus-120"><span aria-hidden="true">🚌</span> School bus <b>120 coins</b></button><button type="button" class="pay" data-key="Electricity-75"><span aria-hidden="true">💡</span> Electricity <b>75 coins</b></button><button type="button" class="pay" data-key="Art supplies-30"><span aria-hidden="true">🖍️</span> Art supplies <b>30 coins</b></button><button type="button" class="pay" data-key="School bus-120"><span aria-hidden="true">🚌</span> School bus <b>120 coins</b></button><button type="button" class="pay" data-key="Water-55"><span aria-hidden="true">💧</span> Water <b>55 coins</b></button></div>
-<p class="result" id="result" role="status"></p>
-<button type="button" class="btn" id="robot">Let the AI agent find it</button>
-<button type="button" class="btn" id="again">Play again</button>
-<h3 class="round">Round 2: money we should get</h3>
-<p class="intro">Each family should pay 80 coins. One has not paid yet. Can you find it?</p>
-<div class="pays"><button type="button" class="pay due" data-paid="1"><span aria-hidden="true">🏠</span> Family A <b>✅ paid</b></button><button type="button" class="pay due" data-paid="1"><span aria-hidden="true">🏢</span> Family B <b>✅ paid</b></button><button type="button" class="pay due" data-paid="0"><span aria-hidden="true">🏡</span> Family C <b>⏳ 0 of 80</b></button><button type="button" class="pay due" data-paid="1"><span aria-hidden="true">🏘️</span> Family D <b>✅ paid</b></button></div>
-<p class="result" id="result2" role="status"></p>
-<button type="button" class="btn" id="robot2">Let the AI agent find it</button>
-<button type="button" class="btn" id="again2">Play again</button>
 </div></section>
 
 <section id="video"><div class="wrap"><h2>Meet the auditor that never sleeps</h2>
@@ -151,21 +129,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <footer><div class="wrap">© Malaz Allool</div></footer>
 <script>
 (function(){
-var pays=[].slice.call(document.querySelectorAll('.pay:not(.due)')),out=document.getElementById('result');
-var twins=pays.filter(function(a){return pays.some(function(b){return a!==b&&a.dataset.key===b.dataset.key})});
-function show(msg){twins.forEach(function(b){b.classList.add('found')});out.textContent=msg}
-pays.forEach(function(b){b.addEventListener('click',function(){
-if(twins.indexOf(b)>-1)show('🎉 You caught it! The school bus was paid twice.');
-else out.textContent='🤔 That one was paid only once. Try again!'})});
-document.getElementById('robot').addEventListener('click',function(){show('🤖 Found it! The school bus was paid twice.')});
-document.getElementById('again').addEventListener('click',function(){pays.forEach(function(b){b.classList.remove('found')});out.textContent=''});
-var dues=[].slice.call(document.querySelectorAll('.due')),out2=document.getElementById('result2');
-function show2(msg){dues.forEach(function(b){if(b.dataset.paid==='0')b.classList.add('found')});out2.textContent=msg}
-dues.forEach(function(b){b.addEventListener('click',function(){
-if(b.dataset.paid==='0')show2('🎉 You found it! Family C still needs to pay 80 coins.');
-else out2.textContent='🤔 That family already paid. Try again!'})});
-document.getElementById('robot2').addEventListener('click',function(){show2('🤖 Found it! Family C still needs to pay 80 coins.')});
-document.getElementById('again2').addEventListener('click',function(){dues.forEach(function(b){b.classList.remove('found')});out2.textContent=''});
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(calm||!('IntersectionObserver' in window))return;
 document.documentElement.classList.add('js');

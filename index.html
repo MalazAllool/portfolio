@@ -39,9 +39,9 @@ ul{padding-left:20px;margin-top:8px}
 .tags li{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px}
 .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:10px}
 .intro{max-width:640px;margin-bottom:20px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;list-style:none;padding:0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;list-style:none;padding:0}
 .steps li{background:var(--soft);border-radius:14px;padding:22px 16px;text-align:center}
-.steps span{display:block;font-size:44px}
+.steps li::before{counter-increment:step;content:counter(step);display:block;width:36px;height:36px;line-height:36px;margin:0 auto 10px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700}
 .steps b{display:block;margin:6px 0}
 .round{margin:28px 0 8px}
 .js .wrap>h2,.js .card,.js .steps li{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
@@ -51,13 +51,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#how">How it works</a><a href="#video">Video</a><a href="#recruiters">Recruiters</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav aria-label="Main"><div class="wrap"><strong>Malaz Allool</strong><div><a href="#how">How it works</a><a href="#video">Video</a><a href="#recruiters">Summary</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main>
 <header><div class="wrap">
 <h1>Malaz Allool</h1>
 <p class="role">Product Owner · Business Analyst · AI-Driven Audit, Compliance &amp; Financial Systems · Dubai, UAE</p>
-<p class="lead">I build <strong>AI agents</strong> (smart computer programs) that check a company's money day and night, and raise a flag when something looks wrong.</p>
-<a class="btn" href="mailto:Malaz.allool677@gmail.com">Email me</a>
+<p class="lead">I build <strong>AI agents</strong> that continuously check a company's payments and income, and flag errors so that people can fix them.</p>
+<a class="btn primary" href="mailto:Malaz.allool677@gmail.com">Email me</a>
 <a class="btn" href="https://www.linkedin.com/in/malaz-allool">LinkedIn</a>
 <a class="btn" href="#video">Watch video</a>
 <div class="stats">
@@ -68,35 +68,35 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 </div></header>
 
 <section id="how"><div class="wrap"><h2>How the AI agents work</h2>
-<h3 class="round">1. Money we pay</h3>
+<h3 class="round">1. Money the company pays</h3>
 <ol class="steps">
-<li><span aria-hidden="true">💰</span><b>Money goes out</b>A company pays salaries and bills.</li>
-<li><span aria-hidden="true">🤖</span><b>AI agents check</b>They look through the records again and again.</li>
-<li><span aria-hidden="true">🚩</span><b>They raise a flag</b>Something looks odd, like the same bill paid twice.</li>
-<li><span aria-hidden="true">🧑‍💼</span><b>People fix it</b>They look into it and put it right.</li>
+<li><b>Payment made</b>The company pays salaries and bills.</li>
+<li><b>AI agents check</b>Each record is checked against the rules.</li>
+<li><b>Issue flagged</b>For example, the same bill paid twice.</li>
+<li><b>Team resolves it</b>People investigate and correct the error.</li>
 </ol>
-<h3 class="round">2. Money we should get</h3>
+<h3 class="round">2. Money the company should receive</h3>
 <ol class="steps">
-<li><span aria-hidden="true">🧾</span><b>Money is due</b>Someone needs to pay the company.</li>
-<li><span aria-hidden="true">🤖</span><b>AI agents check</b>They compare what should arrive with what did.</li>
-<li><span aria-hidden="true">🚩</span><b>They raise a flag</b>Something is missing, like a bill nobody paid.</li>
-<li><span aria-hidden="true">📞</span><b>People follow up</b>They ask for the money and put the record right.</li>
+<li><b>Payment due</b>A customer owes the company money.</li>
+<li><b>AI agents check</b>What was due is compared with what arrived.</li>
+<li><b>Issue flagged</b>For example, a bill that was never paid.</li>
+<li><b>Team follows up</b>People collect the money and update the record.</li>
 </ol>
 </div></section>
 
-<section id="video"><div class="wrap"><h2>Meet the auditor that never sleeps</h2>
-<p class="intro">An auditor is someone who checks that money went where it should. Press play to see the one I work on, which is powered by AI agents.</p>
+<section id="video"><div class="wrap"><h2>The auditor that never sleeps</h2>
+<p class="intro">A short video about the AI audit system I work on: it checks financial records continuously, a job usually done by auditors.</p>
 <iframe class="video" src="https://www.youtube-nocookie.com/embed/K1M4XMzUKds" title="Video by Malaz Allool" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 <p class="meta"><a href="https://youtu.be/K1M4XMzUKds">Watch on YouTube</a></p>
 </div></section>
 
-<section id="work"><div class="wrap"><h2>What changed</h2><div class="grid">
-<article class="card"><h3>🔍 Checking the money</h3><p><strong>The job:</strong> spot mistakes and broken rules in pay and money records.</p><p><strong>What I did:</strong> I planned the system and designed the AI agents that do the checking.</p><p><strong>Now:</strong> problems show up soon after they happen, with little checking by hand.</p></article>
-<article class="card"><h3>⏱️ Saving time</h3><p><strong>Before:</strong> a lot of money work was done by hand.</p><p><strong>What I did:</strong> I asked the teams how they worked, drew the steps and planned a better way.</p><p><strong>After:</strong> the work by hand took 75% less time.</p></article>
-<article class="card"><h3>🚚 Helping deliveries</h3><p><strong>Before:</strong> a delivery company needed to see how well things were going.</p><p><strong>What I did:</strong> I studied the steps and made easy-to-read charts.</p><p><strong>After:</strong> the work ran about 60% more efficiently.</p></article>
+<section id="work"><div class="wrap"><h2>Results</h2><div class="grid">
+<article class="card"><h3>Checking the money</h3><p><strong>The job:</strong> find errors and rule breaches in payroll and financial records.</p><p><strong>What I did:</strong> I planned the system and designed the AI agents that do the checking.</p><p><strong>Now:</strong> problems show up soon after they happen, with little checking by hand.</p></article>
+<article class="card"><h3>Saving time</h3><p><strong>Before:</strong> a lot of money work was done by hand.</p><p><strong>What I did:</strong> I asked the teams how they worked, drew the steps and planned a better way.</p><p><strong>After:</strong> the work by hand took 75% less time.</p></article>
+<article class="card"><h3>Helping deliveries</h3><p><strong>Before:</strong> a delivery company needed to see how well things were going.</p><p><strong>What I did:</strong> I studied the steps and made easy-to-read charts.</p><p><strong>After:</strong> the work ran about 60% more efficiently.</p></article>
 </div></div></section>
 
-<section id="recruiters"><div class="wrap"><h2>For recruiters</h2><p class="intro">I own and architect an ERP-integrated audit platform powered by AI agents. With 4+ years in audit, compliance and financial systems, and a legal foundation, I specialize in financial controls, governance and risk.</p></div></section>
+<section id="recruiters"><div class="wrap"><h2>Professional summary</h2><p class="intro">I own and architect an ERP-integrated audit platform powered by AI agents. With 4+ years in audit, compliance and financial systems, and a legal foundation, I specialize in financial controls, governance and risk.</p></div></section>
 
 <section id="experience"><div class="wrap"><h2>Experience</h2>
 <div class="job"><h3>Product Owner, Audit &amp; Compliance Systems</h3><p class="meta">maids.cc · Dubai · Sep 2025 – Present</p>
